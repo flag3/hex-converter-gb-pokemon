@@ -10,45 +10,45 @@ const toHexWord = (word: number): string => {
 describe("armUtils", () => {
   describe("disassembleArm", () => {
     it("should disassemble representative instructions", () => {
-      expect(disassembleArm(toHexWord(0xe1a00000))).toBe("mov r0, r0");
-      expect(disassembleArm(toHexWord(0xe3a00301))).toBe("mov r0, #0x4000000");
-      expect(disassembleArm(toHexWord(0xe12fff1e))).toBe("bx lr");
-      expect(disassembleArm(toHexWord(0xe0810002))).toBe("add r0, r1, r2");
-      expect(disassembleArm(toHexWord(0xe2422001))).toBe("sub r2, r2, #0x1");
-      expect(disassembleArm(toHexWord(0xe1510002))).toBe("cmp r1, r2");
-      expect(disassembleArm(toHexWord(0xe1a01102))).toBe("mov r1, r2, lsl #0x2");
-      expect(disassembleArm(toHexWord(0xe1a01312))).toBe("mov r1, r2, lsl r3");
-      expect(disassembleArm(toHexWord(0xe1a01062))).toBe("mov r1, r2, rrx");
-      expect(disassembleArm(toHexWord(0xe5901004))).toBe("ldr r1, [r0, #0x4]");
-      expect(disassembleArm(toHexWord(0xe5b01004))).toBe("ldr r1, [r0, #0x4]!");
-      expect(disassembleArm(toHexWord(0xe4901004))).toBe("ldr r1, [r0], #0x4");
-      expect(disassembleArm(toHexWord(0xe59f0000))).toBe("ldr r0, [pc]");
-      expect(disassembleArm(toHexWord(0xe7910002))).toBe("ldr r0, [r1, r2]");
-      expect(disassembleArm(toHexWord(0xe7110002))).toBe("ldr r0, [r1, -r2]");
-      expect(disassembleArm(toHexWord(0xe1d010b4))).toBe("ldrh r1, [r0, #0x4]");
-      expect(disassembleArm(toHexWord(0xe1d010d4))).toBe("ldrsb r1, [r0, #0x4]");
-      expect(disassembleArm(toHexWord(0xe92d4010))).toBe("stmdb sp!, {r4, lr}");
-      expect(disassembleArm(toHexWord(0xe8bd8010))).toBe("ldmia sp!, {r4, pc}");
-      expect(disassembleArm(toHexWord(0xeb000000))).toBe("bl #0x0");
-      expect(disassembleArm(toHexWord(0xea000010))).toBe("b #0x40");
-      expect(disassembleArm(toHexWord(0x0a000010))).toBe("beq #0x40");
-      expect(disassembleArm(toHexWord(0xef020000))).toBe("swi #0x20000");
-      expect(disassembleArm(toHexWord(0xe10f0000))).toBe("mrs r0, cpsr");
-      expect(disassembleArm(toHexWord(0xe129f000))).toBe("msr cpsr_fc, r0");
-      expect(disassembleArm(toHexWord(0xe0000291))).toBe("mul r0, r1, r2");
-      expect(disassembleArm(toHexWord(0xe0821493))).toBe("umull r1, r2, r3, r4");
-      expect(disassembleArm(toHexWord(0xe1010092))).toBe("swp r0, r2, [r1]");
+      expect(disassembleArm(toHexWord(0xe1_a0_00_00))).toBe("mov r0, r0");
+      expect(disassembleArm(toHexWord(0xe3_a0_03_01))).toBe("mov r0, #0x4000000");
+      expect(disassembleArm(toHexWord(0xe1_2f_ff_1e))).toBe("bx lr");
+      expect(disassembleArm(toHexWord(0xe0_81_00_02))).toBe("add r0, r1, r2");
+      expect(disassembleArm(toHexWord(0xe2_42_20_01))).toBe("sub r2, r2, #0x1");
+      expect(disassembleArm(toHexWord(0xe1_51_00_02))).toBe("cmp r1, r2");
+      expect(disassembleArm(toHexWord(0xe1_a0_11_02))).toBe("mov r1, r2, lsl #0x2");
+      expect(disassembleArm(toHexWord(0xe1_a0_13_12))).toBe("mov r1, r2, lsl r3");
+      expect(disassembleArm(toHexWord(0xe1_a0_10_62))).toBe("mov r1, r2, rrx");
+      expect(disassembleArm(toHexWord(0xe5_90_10_04))).toBe("ldr r1, [r0, #0x4]");
+      expect(disassembleArm(toHexWord(0xe5_b0_10_04))).toBe("ldr r1, [r0, #0x4]!");
+      expect(disassembleArm(toHexWord(0xe4_90_10_04))).toBe("ldr r1, [r0], #0x4");
+      expect(disassembleArm(toHexWord(0xe5_9f_00_00))).toBe("ldr r0, [pc]");
+      expect(disassembleArm(toHexWord(0xe7_91_00_02))).toBe("ldr r0, [r1, r2]");
+      expect(disassembleArm(toHexWord(0xe7_11_00_02))).toBe("ldr r0, [r1, -r2]");
+      expect(disassembleArm(toHexWord(0xe1_d0_10_b4))).toBe("ldrh r1, [r0, #0x4]");
+      expect(disassembleArm(toHexWord(0xe1_d0_10_d4))).toBe("ldrsb r1, [r0, #0x4]");
+      expect(disassembleArm(toHexWord(0xe9_2d_40_10))).toBe("stmdb sp!, {r4, lr}");
+      expect(disassembleArm(toHexWord(0xe8_bd_80_10))).toBe("ldmia sp!, {r4, pc}");
+      expect(disassembleArm(toHexWord(0xeb_00_00_00))).toBe("bl #0x0");
+      expect(disassembleArm(toHexWord(0xea_00_00_10))).toBe("b #0x40");
+      expect(disassembleArm(toHexWord(0x0a_00_00_10))).toBe("beq #0x40");
+      expect(disassembleArm(toHexWord(0xef_02_00_00))).toBe("swi #0x20000");
+      expect(disassembleArm(toHexWord(0xe1_0f_00_00))).toBe("mrs r0, cpsr");
+      expect(disassembleArm(toHexWord(0xe1_29_f0_00))).toBe("msr cpsr_fc, r0");
+      expect(disassembleArm(toHexWord(0xe0_00_02_91))).toBe("mul r0, r1, r2");
+      expect(disassembleArm(toHexWord(0xe0_82_14_93))).toBe("umull r1, r2, r3, r4");
+      expect(disassembleArm(toHexWord(0xe1_01_00_92))).toBe("swp r0, r2, [r1]");
     });
 
     it("should keep condition suffixes", () => {
-      expect(disassembleArm(toHexWord(0x03a00001))).toBe("moveq r0, #0x1");
-      expect(disassembleArm(toHexWord(0x13a00001))).toBe("movne r0, #0x1");
-      expect(disassembleArm(toHexWord(0xc3a00001))).toBe("movgt r0, #0x1");
+      expect(disassembleArm(toHexWord(0x03_a0_00_01))).toBe("moveq r0, #0x1");
+      expect(disassembleArm(toHexWord(0x13_a0_00_01))).toBe("movne r0, #0x1");
+      expect(disassembleArm(toHexWord(0xc3_a0_00_01))).toBe("movgt r0, #0x1");
     });
 
     it("should emit .word for undefined and coprocessor space", () => {
-      expect(disassembleArm(toHexWord(0xf0000000))).toBe(".word 0xF0000000");
-      expect(disassembleArm(toHexWord(0xee000000))).toBe(".word 0xEE000000");
+      expect(disassembleArm(toHexWord(0xf0_00_00_00))).toBe(".word 0xF0000000");
+      expect(disassembleArm(toHexWord(0xee_00_00_00))).toBe(".word 0xEE000000");
     });
 
     it("should emit .hword and .byte for trailing bytes", () => {
@@ -56,26 +56,26 @@ describe("armUtils", () => {
     });
 
     it("should show non-canonical immediate rotations explicitly", () => {
-      expect(disassembleArm(toHexWord(0xe3a00101))).toBe("mov r0, #0x40000000");
-      expect(disassembleArm(toHexWord(0xe3a00004))).toBe("mov r0, #0x4");
-      expect(disassembleArm(toHexWord(0xe3a00f01))).toBe("mov r0, #0x1, #0x1E");
-      expect(assembleArm("mov r0, #0x1, #0x1E")).toBe(toHexWord(0xe3a00f01));
+      expect(disassembleArm(toHexWord(0xe3_a0_01_01))).toBe("mov r0, #0x40000000");
+      expect(disassembleArm(toHexWord(0xe3_a0_00_04))).toBe("mov r0, #0x4");
+      expect(disassembleArm(toHexWord(0xe3_a0_0f_01))).toBe("mov r0, #0x1, #0x1E");
+      expect(assembleArm("mov r0, #0x1, #0x1E")).toBe(toHexWord(0xe3_a0_0f_01));
     });
   });
 
   describe("assembleArm", () => {
     it("should assemble representative instructions", () => {
-      expect(assembleArm("mov r0, #0x4000000")).toBe(toHexWord(0xe3a00301));
-      expect(assembleArm("bx lr")).toBe(toHexWord(0xe12fff1e));
-      expect(assembleArm("stmdb sp!, {r4, lr}")).toBe(toHexWord(0xe92d4010));
-      expect(assembleArm("ldmia sp!, {r4, pc}")).toBe(toHexWord(0xe8bd8010));
-      expect(assembleArm("swi #0x20000")).toBe(toHexWord(0xef020000));
-      expect(assembleArm(".word 0xF0000000")).toBe(toHexWord(0xf0000000));
+      expect(assembleArm("mov r0, #0x4000000")).toBe(toHexWord(0xe3_a0_03_01));
+      expect(assembleArm("bx lr")).toBe(toHexWord(0xe1_2f_ff_1e));
+      expect(assembleArm("stmdb sp!, {r4, lr}")).toBe(toHexWord(0xe9_2d_40_10));
+      expect(assembleArm("ldmia sp!, {r4, pc}")).toBe(toHexWord(0xe8_bd_80_10));
+      expect(assembleArm("swi #0x20000")).toBe(toHexWord(0xef_02_00_00));
+      expect(assembleArm(".word 0xF0000000")).toBe(toHexWord(0xf0_00_00_00));
     });
 
     it("should accept register ranges in lists and decimal immediates", () => {
-      expect(assembleArm("stmdb sp!, {r4-r6, lr}")).toBe(toHexWord(0xe92d4070));
-      expect(assembleArm("mov r0, #1")).toBe(toHexWord(0xe3a00001));
+      expect(assembleArm("stmdb sp!, {r4-r6, lr}")).toBe(toHexWord(0xe9_2d_40_70));
+      expect(assembleArm("mov r0, #1")).toBe(toHexWord(0xe3_a0_00_01));
     });
 
     it("should skip invalid lines", () => {
@@ -87,13 +87,13 @@ describe("armUtils", () => {
 
   describe("round trip", () => {
     it("should reassemble pseudo-random words to identical bytes", () => {
-      let seed = 0x12345678;
+      let seed = 0x12_34_56_78;
       const next = (): number => {
-        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        seed = (Math.imul(seed, 1_664_525) + 1_013_904_223) >>> 0;
         return seed;
       };
 
-      for (let i = 0; i < 100000; i++) {
+      for (let i = 0; i < 100_000; i++) {
         const word = next();
         const hex = toHexWord(word);
         const program = disassembleArm(hex);
@@ -102,9 +102,9 @@ describe("armUtils", () => {
     });
 
     it("should reassemble structured sweeps to identical bytes", () => {
-      const lowPatterns = [0x0000, 0x0090, 0x0f10, 0x1002, 0x00b4, 0xf000, 0x0102, 0x4010];
+      const lowPatterns = [0x00_00, 0x00_90, 0x0f_10, 0x10_02, 0x00_b4, 0xf0_00, 0x01_02, 0x40_10];
       for (const low of lowPatterns) {
-        for (let high = 0; high <= 0xffff; high += 7) {
+        for (let high = 0; high <= 0xff_ff; high += 7) {
           const word = ((high << 16) | low) >>> 0;
           const hex = toHexWord(word);
           const program = disassembleArm(hex);

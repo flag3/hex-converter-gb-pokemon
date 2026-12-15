@@ -8,14 +8,13 @@ import { BaseStyles, ThemeProvider } from "@primer/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-void initI18next().then(() => {
-  createRoot(document.getElementById("root")!).render(
-    <StrictMode>
-      <ThemeProvider colorMode="auto">
-        <BaseStyles>
-          <App />
-        </BaseStyles>
-      </ThemeProvider>
-    </StrictMode>,
-  );
-});
+await initI18next();
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <ThemeProvider colorMode="auto">
+      <BaseStyles>
+        <App />
+      </BaseStyles>
+    </ThemeProvider>
+  </StrictMode>,
+);

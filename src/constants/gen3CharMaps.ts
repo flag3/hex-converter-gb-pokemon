@@ -1,6 +1,7 @@
+import type { CharacterMap } from "../types";
 import { invertMap } from "./invertMap";
 
-export const gen3HexCharMap: { [key: string]: string } = {
+export const gen3HexCharMap: CharacterMap = {
   "00": "　",
   "01": "あ",
   "02": "い",
@@ -259,7 +260,7 @@ export const gen3HexCharMap: { [key: string]: string } = {
   "FF": "\n",
 };
 
-const gen3CharHexAliasMap: { [key: string]: string } = {
+const gen3CharHexAliasMap: CharacterMap = {
   "0": "A1",
   "1": "A2",
   "2": "A3",
@@ -330,7 +331,7 @@ const gen3CharHexAliasMap: { [key: string]: string } = {
   " ": "00",
 };
 
-export const gen3CharHexMap: { [key: string]: string } = {
+export const gen3CharHexMap: CharacterMap = {
   ...invertMap(gen3HexCharMap),
   ...gen3CharHexAliasMap,
 };

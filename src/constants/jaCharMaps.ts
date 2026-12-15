@@ -1,6 +1,7 @@
+import type { CharacterMap } from "../types";
 import { invertMap } from "./invertMap";
 
-const jaCharHexSpecialMap: { [key: string]: string } = {
+const jaCharHexSpecialMap: CharacterMap = {
   "ベ": "3D",
   "ペ": "47",
   "\n": "50",
@@ -35,7 +36,7 @@ const jaCharHexSpecialMap: { [key: string]: string } = {
   "9": "FF",
 };
 
-export const jaGen1HexCharMap: { [key: string]: string } = {
+export const jaGen1HexCharMap: CharacterMap = {
   "00": "",
   "01": "イ゙",
   "02": "ヴ",
@@ -294,12 +295,12 @@ export const jaGen1HexCharMap: { [key: string]: string } = {
   "FF": "９",
 };
 
-export const jaGen1CharHexMap: { [key: string]: string } = {
+export const jaGen1CharHexMap: CharacterMap = {
   ...invertMap(jaGen1HexCharMap),
   ...jaCharHexSpecialMap,
 };
 
-export const jaGen2HexCharMap: { [key: string]: string } = {
+export const jaGen2HexCharMap: CharacterMap = {
   "00": "？",
   "01": "イ゙",
   "02": "ヴ",
@@ -558,7 +559,7 @@ export const jaGen2HexCharMap: { [key: string]: string } = {
   "FF": "９",
 };
 
-export const jaGen2CharHexMap: { [key: string]: string } = {
+export const jaGen2CharHexMap: CharacterMap = {
   ...invertMap(jaGen2HexCharMap),
   ...jaCharHexSpecialMap,
 };

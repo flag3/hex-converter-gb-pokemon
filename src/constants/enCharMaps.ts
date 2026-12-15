@@ -1,6 +1,7 @@
+import type { CharacterMap } from "../types";
 import { invertMap } from "./invertMap";
 
-const enCharHexSpecialMap: { [key: string]: string } = {
+const enCharHexSpecialMap: CharacterMap = {
   A: "80",
   B: "81",
   C: "82",
@@ -35,7 +36,7 @@ const enCharHexSpecialMap: { [key: string]: string } = {
   z: "B9",
 };
 
-export const enGen1HexCharMap: { [key: string]: string } = {
+export const enGen1HexCharMap: CharacterMap = {
   "00": "␀",
   "49": "page",
   "4A": "PKMN",
@@ -189,12 +190,12 @@ export const enGen1HexCharMap: { [key: string]: string } = {
   "FF": "9",
 };
 
-export const enGen1CharHexMap: { [key: string]: string } = {
+export const enGen1CharHexMap: CharacterMap = {
   ...invertMap(enGen1HexCharMap),
   ...enCharHexSpecialMap,
 };
 
-export const enGen2HexCharMap: { [key: string]: string } = {
+export const enGen2HexCharMap: CharacterMap = {
   "00": "?",
   "01": "B",
   "02": "C",
@@ -408,7 +409,7 @@ export const enGen2HexCharMap: { [key: string]: string } = {
   "FF": "9",
 };
 
-export const enGen2CharHexMap: { [key: string]: string } = {
+export const enGen2CharHexMap: CharacterMap = {
   ...invertMap(enGen2HexCharMap),
   ...enCharHexSpecialMap,
 };

@@ -68,7 +68,7 @@ describe("thumbUtils", () => {
 
   describe("round trip", () => {
     it("should reassemble every disassembled halfword to identical bytes", () => {
-      for (let halfword = 0; halfword <= 0xffff; halfword++) {
+      for (let halfword = 0; halfword <= 0xff_ff; halfword++) {
         const hex = toHexBytes(halfword);
         const program = disassembleThumb(hex);
         expect(assembleThumb(program), `halfword 0x${halfword.toString(16)} -> ${program}`).toBe(
@@ -78,7 +78,7 @@ describe("thumbUtils", () => {
     });
 
     it("should round trip bl offsets across the full range", () => {
-      const offsets = [0, 2, 0x400, 0x3ffffe, -2, -0x400, -0x400000];
+      const offsets = [0, 2, 0x4_00, 0x3f_ff_fe, -2, -0x4_00, -0x40_00_00];
       for (const offset of offsets) {
         const formatted =
           offset < 0

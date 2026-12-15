@@ -1,6 +1,7 @@
+import type { CharacterMap } from "../types";
 import { invertMap } from "./invertMap";
 
-const koCharHexSpecialMap: { [key: string]: string } = {
+const koCharHexSpecialMap: CharacterMap = {
   F: "85",
   G: "86",
   H: "87",
@@ -25,7 +26,7 @@ const koCharHexSpecialMap: { [key: string]: string } = {
   z: "B9",
 };
 
-export const koHexCharMap: { [key: string]: string } = {
+export const koHexCharMap: CharacterMap = {
   "0C": "F",
   "0D": "G",
   "0E": "H",
@@ -225,7 +226,7 @@ export const koHexCharMap: { [key: string]: string } = {
   "FF": "9",
 };
 
-const koHexChar2Byte00Map: { [key: string]: string } = {
+const koHexChar2Byte00Map: CharacterMap = {
   "00": "ㄱ",
   "01": "ㄴ",
   "02": "ㄷ",
@@ -293,7 +294,7 @@ const koHexChar2Byte00Map: { [key: string]: string } = {
   "F9": "9",
 };
 
-const koHexChar2Byte01Map: { [key: string]: string } = {
+const koHexChar2Byte01Map: CharacterMap = {
   "01": "가",
   "02": "각",
   "03": "간",
@@ -531,7 +532,7 @@ const koHexChar2Byte01Map: { [key: string]: string } = {
   "FF": "꽤",
 };
 
-const koHexChar2Byte02Map: { [key: string]: string } = {
+const koHexChar2Byte02Map: CharacterMap = {
   "00": "꽥",
   "01": "꽹",
   "02": "꾀",
@@ -768,7 +769,7 @@ const koHexChar2Byte02Map: { [key: string]: string } = {
   "FE": "덥",
 };
 
-const koHexChar2Byte03Map: { [key: string]: string } = {
+const koHexChar2Byte03Map: CharacterMap = {
   "01": "덧",
   "02": "덩",
   "03": "덫",
@@ -1006,7 +1007,7 @@ const koHexChar2Byte03Map: { [key: string]: string } = {
   "FF": "록",
 };
 
-const koHexChar2Byte04Map: { [key: string]: string } = {
+const koHexChar2Byte04Map: CharacterMap = {
   "00": "론",
   "01": "롤",
   "02": "롬",
@@ -1244,7 +1245,7 @@ const koHexChar2Byte04Map: { [key: string]: string } = {
   "FE": "벗",
 };
 
-const koHexChar2Byte05Map: { [key: string]: string } = {
+const koHexChar2Byte05Map: CharacterMap = {
   "01": "벙",
   "02": "벚",
   "03": "베",
@@ -1482,7 +1483,7 @@ const koHexChar2Byte05Map: { [key: string]: string } = {
   "FF": "셴",
 };
 
-const koHexChar2Byte06Map: { [key: string]: string } = {
+const koHexChar2Byte06Map: CharacterMap = {
   "00": "셸",
   "01": "솅",
   "02": "소",
@@ -1723,7 +1724,7 @@ const koHexChar2Byte06Map: { [key: string]: string } = {
   "FE": "엎",
 };
 
-const koHexChar2Byte07Map: { [key: string]: string } = {
+const koHexChar2Byte07Map: CharacterMap = {
   "01": "에",
   "02": "엑",
   "03": "엔",
@@ -1961,7 +1962,7 @@ const koHexChar2Byte07Map: { [key: string]: string } = {
   "FF": "죕",
 };
 
-const koHexChar2Byte08Map: { [key: string]: string } = {
+const koHexChar2Byte08Map: CharacterMap = {
   "00": "죗",
   "01": "죙",
   "02": "죠",
@@ -2200,7 +2201,7 @@ const koHexChar2Byte08Map: { [key: string]: string } = {
   "FE": "층",
 };
 
-const koHexChar2Byte09Map: { [key: string]: string } = {
+const koHexChar2Byte09Map: CharacterMap = {
   "01": "치",
   "02": "칙",
   "03": "친",
@@ -2438,7 +2439,7 @@ const koHexChar2Byte09Map: { [key: string]: string } = {
   "FF": "팥",
 };
 
-const koHexChar2Byte0AMap: { [key: string]: string } = {
+const koHexChar2Byte0AMap: CharacterMap = {
   "00": "패",
   "01": "팩",
   "02": "팬",
@@ -2676,7 +2677,11 @@ const koHexChar2Byte0AMap: { [key: string]: string } = {
   "FE": "힝",
 };
 
-export const koHexChar2ByteMap: { [key: string]: { [key: string]: string } } = {
+interface KoreanTwoByteMap {
+  readonly [firstByte: string]: CharacterMap;
+}
+
+export const koHexChar2ByteMap: KoreanTwoByteMap = {
   "00": koHexChar2Byte00Map,
   "01": koHexChar2Byte01Map,
   "02": koHexChar2Byte02Map,
@@ -2690,7 +2695,7 @@ export const koHexChar2ByteMap: { [key: string]: { [key: string]: string } } = {
   "0A": koHexChar2Byte0AMap,
 };
 
-export const koCharHexMap: { [key: string]: string } = {
+export const koCharHexMap: CharacterMap = {
   ...Object.fromEntries(
     Object.entries(koHexChar2ByteMap).flatMap(([firstByte, map]) =>
       Object.entries(map).map(([secondByte, char]) => [char, `${firstByte} ${secondByte}`]),

@@ -21,7 +21,9 @@ const KOREAN_TWOBYTE_HEX_MAX = "0A";
 
 const getMap = (language: Language, gen: Generation, type: MapType): CharacterMap => {
   // Generation III uses a single (Japanese-based) character set for every UI language
-  if (gen === "3") return type === "hex" ? gen3HexCharMap : gen3CharHexMap;
+  if (gen === "3") {
+    return type === "hex" ? gen3HexCharMap : gen3CharHexMap;
+  }
 
   const languageMap = languageMaps[language];
   return gen === "2" ? languageMap.gen2[type] : languageMap.gen1[type];
@@ -78,7 +80,11 @@ const operandByte = (operand: string | undefined): string => {
   return operand ? operand.padEnd(2, "*") : "**";
 };
 
-const processOperands = (instruction: string, operands: string[], operandCount: number): string => {
+const processOperands = (
+  instruction: string,
+  operands: Array<string>,
+  operandCount: number,
+): string => {
   if (operandCount === 2) {
     return instruction.replace("**", operandByte(operands[1]) + operandByte(operands[0]));
   }
@@ -89,7 +95,9 @@ const processOperands = (instruction: string, operands: string[], operandCount: 
 };
 
 export const hexToProgram = (hex: string, gen: Generation, cpuMode: CpuMode = "thumb"): string => {
-  if (gen === "3") return cpuMode === "arm" ? disassembleArm(hex) : disassembleThumb(hex);
+  if (gen === "3") {
+    return cpuMode === "arm" ? disassembleArm(hex) : disassembleThumb(hex);
+  }
 
   const hexArray = normalizeHex(hex);
   const result = [];
@@ -115,7 +123,7 @@ export const hexToProgram = (hex: string, gen: Generation, cpuMode: CpuMode = "t
   return result.join("\n");
 };
 
-const instructionInfoMap: { [instruction: string]: InstructionInfo[] } = {};
+const instructionInfoMap: { [instruction: string]: Array<InstructionInfo> } = {};
 for (const [hex, template] of Object.entries(instructionMap)) {
   const firstSpaceIndex = template.indexOf(" ");
   const instruction = firstSpaceIndex === -1 ? template : template.slice(0, firstSpaceIndex);
@@ -123,9 +131,9 @@ for (const [hex, template] of Object.entries(instructionMap)) {
   (instructionInfoMap[instruction] ??= []).push({ opcode: hex, operandPattern });
 }
 
-const cbInstructionInfoMap: { [instruction: string]: InstructionInfo[] } = {};
+const cbInstructionInfoMap: { [instruction: string]: Array<InstructionInfo> } = {};
 for (const [hex, template] of Object.entries(instructionCBMap)) {
-  const normalizedTemplate = template.replace(/\s+/g, " ");
+  const normalizedTemplate = template.replaceAll(/\s+/g, " ");
   (cbInstructionInfoMap[normalizedTemplate] ??= []).push({ opcode: hex, operandPattern: "" });
 }
 
@@ -140,7 +148,7 @@ const patternToRegex = (pattern: string): RegExp => {
         regexStr += "([0-9A-Fa-f]{2})";
       }
     } else if (pattern[i] === ",") {
-      regexStr += "\\s*,\\s*";
+      regexStr += String.raw`\s*,\s*`;
     } else {
       const specialChars = /[.*+?^=!:${}()|[\]/\\]/;
       if (specialChars.test(pattern[i])) {
@@ -156,9 +164,11 @@ const patternToRegex = (pattern: string): RegExp => {
 const parseInstruction = (
   instructionPart: string,
   operandPart: string,
-  map: { [instruction: string]: InstructionInfo[] },
+  map: { [instruction: string]: Array<InstructionInfo> },
 ): { opcode: string; operandsHex: string } | null => {
-  if (!map[instructionPart]) return null;
+  if (!map[instructionPart]) {
+    return null;
+  }
 
   for (const { opcode, operandPattern } of map[instructionPart]) {
     if (operandPattern === "" && operandPart.length === 0) {
@@ -166,7 +176,9 @@ const parseInstruction = (
     }
 
     const match = operandPart.match(patternToRegex(operandPattern));
-    if (!match) continue;
+    if (!match) {
+      continue;
+    }
 
     const operandsHex = match
       .slice(1)
@@ -190,13 +202,15 @@ export const programToHex = (
   gen: Generation,
   cpuMode: CpuMode = "thumb",
 ): string => {
-  if (gen === "3") return cpuMode === "arm" ? assembleArm(program) : assembleThumb(program);
+  if (gen === "3") {
+    return cpuMode === "arm" ? assembleArm(program) : assembleThumb(program);
+  }
 
   const lines = program.split("\n");
 
   return lines
     .map((line) => {
-      line = line.replace(/\s+/g, " ").trim();
+      line = line.replaceAll(/\s+/g, " ").trim();
 
       if (cbInstructionInfoMap[line]) {
         const { opcode } = cbInstructionInfoMap[line][0];
@@ -208,7 +222,9 @@ export const programToHex = (
       const operandPart = firstSpaceIndex === -1 ? "" : line.slice(firstSpaceIndex + 1);
 
       const parsed = parseInstruction(instructionPart, operandPart, instructionInfoMap);
-      if (!parsed) return "";
+      if (!parsed) {
+        return "";
+      }
 
       const { opcode, operandsHex } = parsed;
       return operandsHex ? `${opcode} ${operandsHex}` : opcode;

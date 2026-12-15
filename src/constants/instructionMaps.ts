@@ -1,4 +1,5 @@
-export const instructionMap: { [key: string]: string } = {
+import type { CharacterMap } from "../types";
+export const instructionMap: CharacterMap = {
   "00": "nop  ",
   "01": "ld   bc,**",
   "02": "ld   (bc),a",
@@ -257,7 +258,7 @@ export const instructionMap: { [key: string]: string } = {
   "FF": "rst  38",
 };
 
-export const instructionCBMap: { [key: string]: string } = {
+export const instructionCBMap: CharacterMap = {
   "00": "rlc  b",
   "01": "rlc  c",
   "02": "rlc  d",

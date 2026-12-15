@@ -33,6 +33,11 @@ const resources = {
   },
 };
 
+const syncDocument = (lng: string) => {
+  document.documentElement.lang = lng;
+  document.title = i18next.t("title");
+};
+
 export const initI18next = async () => {
   await i18next
     .use(LanguageDetector)
@@ -47,11 +52,6 @@ export const initI18next = async () => {
         order: ["navigator"],
       },
     });
-
-  const syncDocument = (lng: string) => {
-    document.documentElement.lang = lng;
-    document.title = i18next.t("title");
-  };
 
   syncDocument(i18next.language);
   i18next.on("languageChanged", syncDocument);

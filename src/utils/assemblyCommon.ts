@@ -34,9 +34,9 @@ export const CONDITIONS = [
   "le",
 ];
 
-export const REGISTER = "(\\w+)";
-export const IMMEDIATE = "(#?-?(?:0x[0-9A-Fa-f]+|\\d+))";
-export const LIST = "\\{([^}]*)\\}";
+export const REGISTER = String.raw`(\w+)`;
+export const IMMEDIATE = String.raw`(#?-?(?:0x[0-9A-Fa-f]+|\d+))`;
+export const LIST = String.raw`\{([^}]*)\}`;
 
 export const signExtend = (value: number, bits: number): number => {
   const shift = 32 - bits;
@@ -51,19 +51,26 @@ export const formatImmediate = (value: number): string => {
 
 export const parseRegister = (token: string): number => {
   const index = REGISTER_NAMES.indexOf(token.toLowerCase());
-  if (index !== -1) return index;
+  if (index !== -1) {
+    return index;
+  }
   const match = token.toLowerCase().match(/^r(\d+)$/);
   if (match) {
-    const value = parseInt(match[1], 10);
-    if (value <= 15) return value;
+    const value = Number.parseInt(match[1], 10);
+    if (value <= 15) {
+      return value;
+    }
   }
   return -1;
 };
 
 export const parseImmediate = (token: string): number | null => {
   const match = token.match(/^#?(-?)(?:0x([0-9A-Fa-f]+)|(\d+))$/);
-  if (!match) return null;
-  const magnitude = match[2] !== undefined ? parseInt(match[2], 16) : parseInt(match[3], 10);
+  if (!match) {
+    return null;
+  }
+  const magnitude =
+    match[2] !== undefined ? Number.parseInt(match[2], 16) : Number.parseInt(match[3], 10);
   return match[1] === "-" ? -magnitude : magnitude;
 };
 
@@ -83,9 +90,13 @@ const BYTE_RULE = new RegExp(`^\\.byte ${IMMEDIATE}$`, "i");
 
 export const parseByteDirective = (line: string): string | null => {
   const match = line.match(BYTE_RULE);
-  if (!match) return null;
+  if (!match) {
+    return null;
+  }
   const value = parseImmediate(match[1]);
-  if (value === null || !inRange(value, 0, 0xff, 1)) return null;
+  if (value === null || !inRange(value, 0, 0xff, 1)) {
+    return null;
+  }
   return toHexByte(value);
 };
 
@@ -93,19 +104,27 @@ export const parseByteDirective = (line: string): string | null => {
 export const parseRegisterList = (body: string): number | null => {
   let mask = 0;
   const trimmed = body.trim();
-  if (trimmed === "") return 0;
+  if (trimmed === "") {
+    return 0;
+  }
 
   for (const token of trimmed.split(",")) {
     const range = token.trim().split("-");
     if (range.length === 2) {
       const start = parseRegister(range[0].trim());
       const end = parseRegister(range[1].trim());
-      if (start < 0 || end < 0 || start > end) return null;
-      for (let register = start; register <= end; register++) mask |= 1 << register;
+      if (start < 0 || end < 0 || start > end) {
+        return null;
+      }
+      for (let register = start; register <= end; register++) {
+        mask |= 1 << register;
+      }
       continue;
     }
     const register = parseRegister(token.trim());
-    if (register < 0) return null;
+    if (register < 0) {
+      return null;
+    }
     mask |= 1 << register;
   }
   return mask;
