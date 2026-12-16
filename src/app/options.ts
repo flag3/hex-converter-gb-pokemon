@@ -1,4 +1,7 @@
-import type { SelectorOption } from "./../types";
+export interface SelectorOption {
+  value: string;
+  label: string;
+}
 
 export const LANGUAGE_OPTIONS: Array<SelectorOption> = [
   { value: "en", label: "English" },

@@ -1,5 +1,5 @@
 import "./App.css";
-import { HexConverter } from "./components/HexConverter";
+import { HexConverter } from "./HexConverter";
 
 function App() {
   return <HexConverter />;

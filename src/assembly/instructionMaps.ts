@@ -1,4 +1,4 @@
-import type { CharacterMap } from "../types";
+import type { CharacterMap } from "../charset/types";
 export const instructionMap: CharacterMap = {
   "00": "nop  ",
   "01": "ld   bc,**",

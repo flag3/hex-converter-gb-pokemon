@@ -1,4 +1,4 @@
-import { assembleArm, disassembleArm } from "./armUtils";
+import { assembleArm, disassembleArm } from "./arm";
 import { expect, describe, it } from "vitest";
 
 const toHexWord = (word: number): string => {
@@ -7,7 +7,7 @@ const toHexWord = (word: number): string => {
     .join(" ");
 };
 
-describe("armUtils", () => {
+describe("arm", () => {
   describe("disassembleArm", () => {
     it("should disassemble representative instructions", () => {
       expect(disassembleArm(toHexWord(0xe1_a0_00_00))).toBe("mov r0, r0");

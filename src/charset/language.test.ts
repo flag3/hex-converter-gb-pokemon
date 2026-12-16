@@ -1,4 +1,4 @@
-import { isLanguage } from "./index";
+import { isLanguage } from "./language";
 import { describe, it, expect } from "vitest";
 
 describe("isLanguage", () => {

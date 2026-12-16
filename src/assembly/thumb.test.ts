@@ -1,4 +1,4 @@
-import { assembleThumb, disassembleThumb } from "./thumbUtils";
+import { assembleThumb, disassembleThumb } from "./thumb";
 import { expect, describe, it } from "vitest";
 
 const toHexBytes = (halfword: number): string => {
@@ -7,7 +7,7 @@ const toHexBytes = (halfword: number): string => {
   return `${low} ${high}`;
 };
 
-describe("thumbUtils", () => {
+describe("thumb", () => {
   describe("disassembleThumb", () => {
     it("should disassemble representative instructions", () => {
       expect(disassembleThumb("00 00")).toBe("lsls r0, r0, #0x0");

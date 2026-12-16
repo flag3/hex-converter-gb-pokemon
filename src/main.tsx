@@ -1,4 +1,4 @@
-import App from "./App.tsx";
+import App from "./app/App.tsx";
 import "./index.css";
 import { initI18next } from "./i18n/config";
 import "@primer/primitives/dist/css/functional/typography/typography.css";

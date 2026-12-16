@@ -1,4 +1,4 @@
-import type { CharacterMap } from "../types";
+import type { CharacterMap } from "./types";
 import { invertMap } from "./invertMap";
 
 export const gen3HexCharMap: CharacterMap = {

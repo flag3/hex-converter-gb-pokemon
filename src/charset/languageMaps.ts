@@ -1,4 +1,4 @@
-import type { LanguageMap } from "./../types";
+import type { LanguageMap } from "./types";
 import {
   enGen1HexCharMap,
   enGen1CharHexMap,

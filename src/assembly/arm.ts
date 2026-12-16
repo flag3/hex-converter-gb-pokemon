@@ -11,8 +11,8 @@ import {
   parseRegister,
   parseRegisterList,
   signExtend,
-} from "./assemblyCommon";
-import { normalizeHex } from "./validationUtils";
+} from "./syntax";
+import { normalizeHex } from "../hex/hexString";
 
 const DATA_PROCESSING_OPS = [
   "and",

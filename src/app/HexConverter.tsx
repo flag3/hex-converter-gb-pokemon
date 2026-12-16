@@ -1,6 +1,7 @@
-import { useHexConverter } from "./../hooks/useHexConverter";
-import type { CpuMode, Generation } from "./../types";
-import { LANGUAGE_OPTIONS, GENERATION_OPTIONS, CPU_MODE_OPTIONS } from "./../constants/options";
+import { useHexConverter } from "./useHexConverter";
+import type { CpuMode } from "../assembly/types";
+import type { Generation } from "../charset/types";
+import { LANGUAGE_OPTIONS, GENERATION_OPTIONS, CPU_MODE_OPTIONS } from "./options";
 import { Icon } from "@iconify/react";
 import {
   FormControl,

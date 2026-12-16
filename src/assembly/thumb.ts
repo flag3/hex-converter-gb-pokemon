@@ -12,8 +12,8 @@ import {
   parseRegister,
   parseRegisterList,
   signExtend,
-} from "./assemblyCommon";
-import { normalizeHex } from "./validationUtils";
+} from "./syntax";
+import { normalizeHex } from "../hex/hexString";
 
 const SHIFT_OPS = ["lsls", "lsrs", "asrs"];
 const IMMEDIATE_OPS = ["movs", "cmp", "adds", "subs"];

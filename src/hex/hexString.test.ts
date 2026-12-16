@@ -1,7 +1,7 @@
-import { sanitizeHex, normalizeHex } from "./validationUtils";
+import { sanitizeHex, normalizeHex } from "./hexString";
 import { describe, it, expect } from "vitest";
 
-describe("validationUtils", () => {
+describe("hexString", () => {
   describe("sanitizeHex", () => {
     it("should keep valid hex characters and spaces", () => {
       expect(sanitizeHex("80 81 82")).toBe("80 81 82");

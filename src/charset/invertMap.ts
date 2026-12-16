@@ -1,4 +1,4 @@
-import type { CharacterMap } from "./../types";
+import type { CharacterMap } from "./types";
 
 export const invertMap = (map: CharacterMap): CharacterMap => {
   return Object.fromEntries(
