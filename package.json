@@ -17,6 +17,7 @@
     "@iconify/react": "^6.0.2",
     "@primer/primitives": "^11.9.0",
     "@primer/react": "^38.32.0",
+    "i18next": "^27.2.17",
     "i18next-browser-languagedetector": "^8.2.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
@@ -34,5 +35,12 @@
     "typescript": "~6.0.2",
     "vite": "^8.1.1",
     "vitest": "^4.1.10"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.17.0",
+      "onFail": "download"
+    }
   }
 }
